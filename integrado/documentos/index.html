@@ -43,6 +43,9 @@
   .botao { display: inline-block; padding: 11px 16px; text-align: center; text-decoration: none; font: inherit; font-weight: 650;
     background: var(--verde); color: #fff; border: 2px solid var(--verde); border-radius: 10px; cursor: pointer; }
   .botao.claro { background: var(--papel); color: var(--verde); }
+  .baixar { margin: 10px 0 0; }
+  .baixar .botao { padding: 9px 14px; font-size: 15px; }
+  .baixar .nota { display: block; margin-top: 4px; }
 
   ul.check { list-style: none; margin: 8px 0 0; padding: 0; background: var(--papel); border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; }
   ul.check > li + li { border-top: 1px solid var(--linha); }
@@ -111,7 +114,7 @@
     .confira { padding: 4px 8px; }
     .atualizado { margin-top: 3px; font-size: 8pt; }
     ol.antes li { margin: 0 0 3px; }
-    .so-tela, .botoes, .siglas, details.mais { display: none !important; }
+    .so-tela, .botoes, .baixar, .siglas, details.mais { display: none !important; }
     ul.check { border-radius: 0; }
     ul.check label { padding: 2px 8px; gap: 8px; }
     ul.check input { width: 13px; height: 13px; margin-top: 1px; }
@@ -179,6 +182,8 @@
 
   <h2 id="todos">Documentos de todos</h2>
   <p class="nota">Ampla concorrência e vagas de cota. Marque o que já separou. <span class="oc">ORIGINAL E CÓPIA</span> = leve o original e uma cópia.</p>
+  <p class="baixar"><a class="botao claro" href="checklist-ac.pdf" download="checklist-pre-matricula-AC.pdf">Ampla concorrência: baixar checklist em PDF</a>
+    <span class="nota">Uma folha A4 com esta lista e a de "Se for o seu caso". Vaga de cota? O PDF de cada cota está no bloco da vaga, já com tudo.</span></p>
   <ul class="check">
     <li><label><input type="checkbox"><span><b>Ficha de pré-matrícula</b>, preenchida no formulário on-line.</span></label></li>
     <li><label><input type="checkbox"><span><span class="quem">Menor de 18 anos</span><b>Documento do responsável legal</b><span class="oc">ORIGINAL E CÓPIA</span> em que constem RG e CPF. <span class="item">(12.6.1)</span></span></label></li>
@@ -242,6 +247,7 @@
           <li><label><input type="checkbox"><span><b>RANI</b><span class="oc">ORIGINAL E CÓPIA</span> (Registro Administrativo de Nascimento de Indígena).</span></label></li>
         </ul></li>
     </ul>
+    <p class="baixar"><a class="botao claro" href="checklist-lb-ppi.pdf" download="checklist-pre-matricula-LB_PPI.pdf">LB_PPI: baixar checklist em PDF</a></p>
   </article>
 
   <article class="vaga" id="LB_Q">
@@ -254,6 +260,7 @@
       <li><label><input type="checkbox"><span><b>Declaração de pertencimento à comunidade quilombola</b> (na mesma folha do Anexo VII), assinada pelo presidente da associação da comunidade ou, se não houver associação, por três lideranças. <span class="item">(12.4.7, c)</span></span></label></li>
       <li><label><input type="checkbox"><span><b>Certificação da comunidade pela Fundação Cultural Palmares</b><span class="oc">ORIGINAL E CÓPIA</span> <span class="item">(12.4.7, d)</span></span></label></li>
     </ul>
+    <p class="baixar"><a class="botao claro" href="checklist-lb-q.pdf" download="checklist-pre-matricula-LB_Q.pdf">LB_Q: baixar checklist em PDF</a></p>
   </article>
 
   <article class="vaga" id="LB_PCD">
@@ -268,6 +275,7 @@
           <li><label><input type="checkbox"><span><b>Comprovante do BPC</b><span class="oc">ORIGINAL E CÓPIA</span> (Benefício de Prestação Continuada) para pessoa com deficiência.</span></label></li>
         </ul></li>
     </ul>
+    <p class="baixar"><a class="botao claro" href="checklist-lb-pcd.pdf" download="checklist-pre-matricula-LB_PCD.pdf">LB_PCD: baixar checklist em PDF</a></p>
   </article>
 
   <article class="vaga" id="LB_EP">
@@ -277,6 +285,7 @@
       <li><label><input type="checkbox"><span><b>Formulário de informação de renda</b> (<a href="anexo-v-renda.pdf">Anexo V</a>), preenchido e assinado. <span class="item">(12.4.3, b)</span></span></label></li>
       <li><label><input type="checkbox"><span><b>Comprovantes de renda</b><span class="oc">ORIGINAL E CÓPIA</span> de quem mora na casa (opções no Anexo V; o comprovante do CadÚnico é uma delas). Sem comprovante, a <b>declaração de renda</b> do Anexo V substitui.<span class="so-tela"> <a href="../renda/">Como calcular a renda</a></span></span></label></li>
     </ul>
+    <p class="baixar"><a class="botao claro" href="checklist-lb-ep.pdf" download="checklist-pre-matricula-LB_EP.pdf">LB_EP: baixar checklist em PDF</a></p>
   </article>
 
   <article class="vaga" id="LI_PPI">
@@ -292,6 +301,7 @@
           <li><label><input type="checkbox"><span><b>RANI</b><span class="oc">ORIGINAL E CÓPIA</span> (Registro Administrativo de Nascimento de Indígena).</span></label></li>
         </ul></li>
     </ul>
+    <p class="baixar"><a class="botao claro" href="checklist-li-ppi.pdf" download="checklist-pre-matricula-LI_PPI.pdf">LI_PPI: baixar checklist em PDF</a></p>
   </article>
 
   <article class="vaga" id="LI_PCD">
@@ -305,6 +315,7 @@
           <li><label><input type="checkbox"><span><b>Comprovante do BPC</b><span class="oc">ORIGINAL E CÓPIA</span> (Benefício de Prestação Continuada) para pessoa com deficiência.</span></label></li>
         </ul></li>
     </ul>
+    <p class="baixar"><a class="botao claro" href="checklist-li-pcd.pdf" download="checklist-pre-matricula-LI_PCD.pdf">LI_PCD: baixar checklist em PDF</a></p>
   </article>
 
   <article class="vaga" id="LI_EP">
@@ -313,6 +324,7 @@
     <ul class="check">
       <li class="texto">Nenhum documento a mais. A escola pública é conferida no histórico. Não precisa comprovar renda.</li>
     </ul>
+    <p class="baixar"><a class="botao claro" href="checklist-li-ep.pdf" download="checklist-pre-matricula-LI_EP.pdf">LI_EP: baixar checklist em PDF</a></p>
   </article>
 
   <section id="banca" aria-labelledby="t-banca">
