@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Como calcular a renda: Técnico Integrado em Informática para Internet | IFCE campus Baturité</title>
+<style>
+  :root {
+    --fundo: #f5f4ee; --papel: #ffffff; --tinta: #1b2420; --suave: #56615b; --linha: #dcdfd8;
+    --verde: #1f6b3a; --verde-escuro: #154d29; --verde-claro: #e4f1e7;
+    --ambar: #7a4d00; --ambar-claro: #fdf0d2; --foco: #0b57d0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 12px; }
+  body { margin: 0; background: var(--fundo); color: var(--tinta);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
+  a { color: var(--verde); text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+  .faixa { background: var(--verde); color: #fff; }
+  .faixa div { max-width: 680px; margin: 0 auto; padding: 22px 16px 20px; }
+  .sobre { margin: 0 0 6px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; letter-spacing: -.01em; }
+  .faixa p.curso { margin: 0; font-size: 15px; opacity: .92; }
+  h2 { margin: 30px 0 6px; font-size: 20px; line-height: 1.3; }
+  h3 { margin: 16px 0 4px; font-size: 17px; line-height: 1.3; }
+  p { margin: 0 0 8px; }
+  .nota { font-size: 14.5px; color: var(--suave); }
+  .item { font-size: 13px; color: var(--suave); }
+
+  .quadro { padding: 14px 16px; background: var(--papel); border: 1px solid var(--linha); border-left: 4px solid var(--verde); border-radius: 0 10px 10px 0; }
+  .quadro h2 { margin-top: 0; }
+  .quadro ul { margin: 0 0 8px; padding-left: 20px; }
+  .quadro li { margin: 4px 0; }
+  .atualizado { margin: 8px 0 0; font-size: 13px; color: var(--suave); }
+
+  .botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .botao { display: inline-block; padding: 11px 16px; text-align: center; text-decoration: none; font: inherit; font-weight: 650;
+    background: var(--verde); color: #fff; border: 2px solid var(--verde); border-radius: 10px; cursor: pointer; }
+  .botao.claro { background: var(--papel); color: var(--verde); }
+
+  ol.passos { list-style: none; counter-reset: passo; margin: 10px 0 0; padding: 0; }
+  ol.passos > li { counter-increment: passo; position: relative; margin: 0 0 10px; padding: 12px 14px 12px 52px; background: var(--papel);
+    border: 1px solid var(--linha); border-radius: 12px; }
+  ol.passos > li::before { content: counter(passo); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--verde); color: #fff; font-weight: 700; text-align: center; line-height: 28px; }
+  ol.passos h3 { margin: 2px 0 4px; }
+  ol.passos ul { margin: 4px 0 6px; padding-left: 20px; }
+  ol.passos ul li { margin: 2px 0; }
+  .entra, .sai { margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; }
+  .entra { background: var(--verde-claro); }
+  .sai { background: #fdecea; }
+  .entra b, .sai b { display: block; }
+  .sai b { color: #8a1c12; }
+
+  .exemplo { padding: 12px 14px; background: var(--papel); border: 1px dashed #b8bdb3; border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 5px 6px; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: top; }
+  td.v, th.v { text-align: right; white-space: nowrap; }
+  tr.fora td { color: var(--suave); text-decoration: line-through; }
+  tr.total td { font-weight: 700; border-bottom: 0; }
+
+  .calc { padding: 14px 16px; background: var(--papel); border: 2px solid var(--verde); border-radius: 12px; }
+  .calc label { font-weight: 600; }
+  .calc input { font: inherit; padding: 8px 10px; border: 1px solid #b8bdb3; border-radius: 8px; background: #fff; color: var(--tinta); }
+  .calc input.n { width: 90px; margin-left: 6px; }
+  fieldset.pessoa { margin: 10px 0 0; padding: 8px 12px 10px; border: 1px solid var(--linha); border-radius: 10px; }
+  fieldset.pessoa legend { padding: 0 4px; font-weight: 650; }
+  .meses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .meses label { font-weight: 500; font-size: 14px; color: var(--suave); }
+  .meses input { width: 100%; margin-top: 2px; }
+  .tirar { margin-top: 6px; padding: 0; background: none; border: 0; color: #8a1c12; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+  .resultado { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: #f0f2ee; }
+  .resultado p { margin: 0 0 6px; }
+  .resultado p:last-child { margin-bottom: 0; }
+  .resultado .grande { font-size: 19px; font-weight: 700; }
+  .resultado.dentro { background: var(--verde-claro); }
+  .resultado.acima { background: var(--ambar-claro); }
+
+  details.situacao { margin: 8px 0 0; background: var(--papel); border: 1px solid var(--linha); border-radius: 10px; }
+  details.situacao > summary { padding: 10px 14px; cursor: pointer; font-weight: 650; }
+  details.situacao > div { padding: 0 14px 10px; }
+  details.situacao ul { margin: 0; padding-left: 20px; }
+  .oc { display: inline-block; margin: 0 2px 0 6px; padding: 1px 7px; background: #fff0a3; color: #4a3800; border: 1px solid #d9b000;
+    border-radius: 6px; font-size: 12px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; vertical-align: 1px; }
+  .alerta { margin: 12px 0 4px; padding: 11px 13px; background: #fdecea; border: 1px solid #e0a39b; border-radius: 8px; color: #8a1c12; font-size: 15px; }
+  .alerta p { margin: 0; }
+
+  ol.colunas { margin: 8px 0 0; padding-left: 22px; }
+  ol.colunas li { margin: 0 0 8px; }
+  .siglas-renda { margin: 6px 0 0; padding: 0; list-style: none; font-size: 15px; }
+  .siglas-renda li { margin: 2px 0; }
+  .siglas-renda b { display: inline-block; min-width: 64px; }
+
+  footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 14px; color: var(--suave); }
+  footer p { margin: 0 0 6px; }
+
+  @media (max-width: 420px) {
+    .meses { grid-template-columns: 1fr; gap: 4px; }
+    .meses label { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 6px; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 10mm 12mm; }
+    body { background: #fff; font-size: 9.5pt; line-height: 1.3; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    main { max-width: none; padding: 0; }
+    .faixa { background: none; color: var(--tinta); border-bottom: 2px solid var(--verde); }
+    .faixa div { max-width: none; padding: 0 0 5px; }
+    .sobre { font-size: 8pt; }
+    h1 { font-size: 16pt; margin: 0 0 2px; }
+    .faixa p.curso { font-size: 9.5pt; }
+    h2 { font-size: 12pt; margin: 8px 0 3px; break-after: avoid; }
+    h3 { font-size: 10pt; margin: 4px 0 2px; }
+    .nota, .item { font-size: 8pt; }
+    .quadro { margin-top: 6px; padding: 5px 9px; border-radius: 0; }
+    .botoes, .so-tela, #calculadora { display: none !important; }
+    ol.passos > li { padding: 4px 8px 4px 30px; margin-bottom: 4px; border-radius: 0; break-inside: avoid; }
+    ol.passos > li::before { left: 6px; top: 5px; width: 18px; height: 18px; line-height: 18px; font-size: 8pt; }
+    .entra, .sai { margin-top: 3px; padding: 3px 8px; }
+    table { font-size: 8.5pt; }
+    th, td { padding: 2px 4px; }
+    .exemplo { padding: 5px 8px; border-radius: 0; break-inside: avoid; }
+    details.situacao { border-radius: 0; break-inside: avoid; }
+    details.situacao > summary { padding: 3px 8px; list-style: none; }
+    details.situacao > div { padding: 0 8px 4px; }
+    .alerta { padding: 4px 8px; font-size: 8.5pt; }
+    ol.colunas li { margin: 0 0 3px; }
+    a { color: inherit; text-decoration: none; }
+    footer { margin-top: 8px; padding-top: 4px; font-size: 8pt; }
+    footer p { margin: 0 0 2px; }
+  }
+</style>
+</head>
+<body>
+<header class="faixa"><div>
+  <p class="sobre">IFCE campus Baturité · Edital nº 25/2026</p>
+  <h1>Como calcular a renda</h1>
+  <p class="curso">Técnico Integrado em Informática para Internet · Processo Seletivo 2027.1</p>
+</div></header>
+<main>
+
+  <section class="quadro" aria-labelledby="t-quem">
+    <h2 id="t-quem">Quem precisa</h2>
+    <ul>
+      <li><b>Todos</b> informam a renda da casa na ficha de pré-matrícula (pergunta 80). <span class="item">(item 12.1.1)</span></li>
+      <li><b>Só as vagas LB_PPI, LB_Q, LB_PCD e LB_EP</b> comprovam a renda, que tem de ser de <b>até R$ 1.621,00 por pessoa</b> (1 salário mínimo). <span class="item">(itens 5.1, a, e 12.4.3)</span></li>
+      <li>A conta é a mesma para a ficha e para a vaga: a da Portaria Normativa MEC nº 18/2012, art. 7º.</li>
+    </ul>
+    <p class="atualizado">Atualizado em 30 de novembro de 2026.</p>
+  </section>
+
+  <div class="botoes">
+    <a class="botao" href="#calculadora">Ir para a calculadora</a>
+    <a class="botao claro" href="../documentos/">Ver a lista de documentos</a>
+    <a class="botao claro" href="../cronograma/">Ver o cronograma</a>
+  </div>
+
+  <h2 id="conta">A conta, em quatro passos</h2>
+  <ol class="passos">
+    <li>
+      <h3>Conte quem mora na casa</h3>
+      <p>Todas as pessoas que moram com você, contando você, inclusive quem não tem renda (crianças, quem não trabalha). Conta também quem mora junto e ajuda nas despesas ou depende da família. <span class="item">(Portaria 18/2012, art. 2º, III e IV)</span></p>
+      <p>Quem mora em outra casa não entra nessa contagem. Mas o dinheiro que essa pessoa manda todo mês, como a pensão alimentícia, entra na renda.</p>
+    </li>
+    <li>
+      <h3>Some a renda bruta de cada pessoa nos três últimos meses</h3>
+      <p>Renda bruta é o valor antes dos descontos (INSS, imposto, empréstimo). Use os três últimos meses, os mesmos dos extratos e contracheques que você vai levar. <span class="item">(art. 7º, I)</span></p>
+      <div class="entra"><b>Entram</b> Renda de qualquer tipo, todo mês ou de vez em quando: salários, bicos e trabalho informal, aposentadorias, pensões, BPC, seguro-desemprego, aluguéis etc. <span class="item">(art. 7º, § 1º)</span></div>
+      <div class="sai"><b>Não entram</b> <span class="item">(art. 7º, § 2º)</span>
+        <ul>
+          <li>Bolsa Família;</li>
+          <li>programas de transferência de renda do estado ou do município; Programa de Erradicação do Trabalho Infantil (PETI); Agente Jovem; Pró-Jovem; auxílios a quem foi atingido por desastres (Auxílio Emergencial Financeiro);</li>
+          <li>auxílio-alimentação e auxílio-transporte;</li>
+          <li>diárias e reembolsos de despesas; adiantamentos e antecipações; estornos e compensações de meses anteriores;</li>
+          <li>indenizações de seguro e indenizações por danos materiais e morais decididas na Justiça.</li>
+        </ul>
+      </div>
+    </li>
+    <li>
+      <h3>Faça a média do mês</h3>
+      <p>Divida o total dos três meses por 3. Esse é o valor da <b>renda da casa</b> que vai na pergunta 80 da ficha. <span class="item">(art. 7º, II)</span></p>
+    </li>
+    <li>
+      <h3>Divida pelo número de pessoas</h3>
+      <p>O resultado é a <b>renda por pessoa</b>. Nas vagas LB_, ela tem de ser de até R$ 1.621,00, incluindo esse valor. <span class="item">(art. 7º, III; item 5.1, a, do edital)</span></p>
+    </li>
+  </ol>
+
+  <h2 id="exemplo">Exemplo</h2>
+  <div class="exemplo">
+    <p>Uma casa com 4 pessoas: a candidata, a mãe, o pai e um irmão de 8 anos. Nos três últimos meses:</p>
+    <table>
+      <thead><tr><th>Quem</th><th class="v">3 meses</th></tr></thead>
+      <tbody>
+        <tr><td>Mãe: salário bruto de R$ 1.621,00 por mês</td><td class="v">R$ 4.863,00</td></tr>
+        <tr><td>Pai: bicos de R$ 800,00, R$ 600,00 e R$ 1.000,00</td><td class="v">R$ 2.400,00</td></tr>
+        <tr class="fora"><td>Bolsa Família de R$ 600,00 por mês (não entra)</td><td class="v">R$ 1.800,00</td></tr>
+        <tr class="total"><td>Total que entra na conta</td><td class="v">R$ 7.263,00</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top: 8px">Média do mês: R$ 7.263,00 ÷ 3 = <b>R$ 2.421,00</b>. Na pergunta 80, a opção é "Acima de 1 até 2 salários mínimos".</p>
+    <p>Renda por pessoa: R$ 2.421,00 ÷ 4 = <b>R$ 605,25</b>. Fica dentro do limite das vagas LB_.</p>
+  </div>
+
+  <section id="calculadora" aria-labelledby="t-calc">
+    <h2 id="t-calc">Calculadora</h2>
+    <div class="calc">
+      <p class="nota">Os valores ficam só neste aparelho: nada é enviado nem guardado. A calculadora só faz a conta; quem confere a renda é a CCA, com os documentos.</p>
+      <p><label for="pessoas">Quantas pessoas moram na casa, contando você?</label><input class="n" id="pessoas" type="number" min="1" max="30" step="1" inputmode="numeric"></p>
+      <p style="margin-top: 10px">Agora, a renda bruta de <b>cada pessoa que tem renda</b>, mês a mês. Deixe de fora o que não entra (Bolsa Família etc.).</p>
+      <div id="rendas"></div>
+      <button type="button" class="botao claro" id="mais" style="margin-top: 10px">+ Outra pessoa com renda</button>
+      <div class="resultado" id="resultado" aria-live="polite"><p>Preencha o número de pessoas e a renda para ver o resultado.</p></div>
+    </div>
+  </section>
+
+  <h2 id="comprovar">Como comprovar (só vagas LB_)</h2>
+  <p>Leve o <b>Formulário de Informação de Renda</b> (<a href="../documentos/anexo-v-renda.pdf">Anexo V</a>, página 5), preenchido e assinado, com os comprovantes de renda das pessoas da casa<span class="oc">ORIGINAL E CÓPIA</span>. <span class="item">(item 12.4.3, b, e Anexo V)</span></p>
+
+  <h3>Se a família está no CadÚnico</h3>
+  <p>Leve o comprovante de inscrição no Cadastro Único, emitido <b>no máximo 30 dias antes</b> da sua pré-matrícula, no aplicativo Cadastro Único, no site <a href="https://cadunico.dataprev.gov.br/" target="_blank" rel="noopener">cadunico.dataprev.gov.br</a> ou no posto do Cadastro Único do município. Ele precisa mostrar o código familiar, as datas do cadastro e da última atualização, a faixa de renda e, de cada pessoa da família, nome, data de nascimento, NIS e parentesco. A CCA pode pedir outros documentos. <span class="item">(Anexo V, itens 1.1 a 1.3)</span></p>
+
+  <h3>Comprovantes por situação</h3>
+  <p class="nota">Um ou mais destes documentos, para cada pessoa que tem renda. <span class="item">(Anexo V, itens 2 a 6)</span></p>
+  <details class="situacao"><summary>TA: trabalhador(a) assalariado(a), com carteira ou doméstica</summary><div><ul>
+    <li>contracheques dos três últimos meses;</li>
+    <li>declaração do Imposto de Renda (IRPF), com o recibo de entrega e a notificação de restituição, quando houver;</li>
+    <li>carteira de trabalho registrada e atualizada; no caso de empregada doméstica, carteira ou guia do eSocial (DAE) paga em dia;</li>
+    <li>extrato atualizado do FGTS;</li>
+    <li>extratos bancários dos três últimos meses.</li>
+  </ul></div></details>
+  <details class="situacao"><summary>AR: atividade rural</summary><div><ul>
+    <li>declaração do Imposto de Renda (IRPF), com o recibo de entrega e a notificação de restituição, quando houver;</li>
+    <li>declaração do Imposto de Renda de pessoa jurídica (IRPJ) e outras declarações de empresas ligadas à família, quando houver;</li>
+    <li>extratos bancários dos três últimos meses, da pessoa e das empresas;</li>
+    <li>notas fiscais de vendas.</li>
+  </ul></div></details>
+  <details class="situacao"><summary>AP: aposentado(a) ou pensionista</summary><div><ul>
+    <li>extrato mais recente do pagamento do benefício;</li>
+    <li>declaração do Imposto de Renda (IRPF), com o recibo de entrega e a notificação de restituição, quando houver;</li>
+    <li>extratos bancários dos três últimos meses.</li>
+  </ul></div></details>
+  <details class="situacao"><summary>APL: autônomo(a) ou profissional liberal</summary><div><ul>
+    <li>declaração do Imposto de Renda (IRPF), com o recibo de entrega e a notificação de restituição, quando houver;</li>
+    <li>declarações de empresas ligadas à família, quando houver;</li>
+    <li>guias do INSS com o comprovante de pagamento do último mês;</li>
+    <li>extratos bancários dos três últimos meses;</li>
+    <li>quem recebe Bolsa Família: o cartão e os extratos do benefício dos três últimos meses, no nome da pessoa candidata ou da mãe, ou comprovante de outro programa social do governo federal. O valor do Bolsa Família não entra na conta: o extrato serve para comprovar a situação da família.</li>
+  </ul></div></details>
+  <details class="situacao"><summary>RA-ABI: renda de aluguel ou arrendamento de imóveis</summary><div><ul>
+    <li>declaração do Imposto de Renda (IRPF), com o recibo de entrega e a notificação de restituição, quando houver;</li>
+    <li>extratos bancários dos três últimos meses;</li>
+    <li>contrato de aluguel ou arrendamento registrado em cartório, com os comprovantes dos três últimos meses.</li>
+  </ul></div></details>
+
+  <h3>Sem nenhum comprovante (SDC)</h3>
+  <p>Leve a <b>declaração de renda</b> do Anexo V: Modelo I, se você tem 18 anos ou mais (página 3); Modelo II, assinada pelo responsável legal, se você tem menos de 18 anos (página 4). Quem comprova a renda só com a declaração pode passar por entrevista ou visita domiciliar. <span class="item">(Anexo V, item 7; item 12.4.3.1)</span></p>
+
+  <div class="alerta" role="note"><p>Informação falsa, mesmo descoberta depois da matrícula, cancela a matrícula, e declaração falsa é crime (art. 299 do Código Penal). <span class="item" style="color: inherit">(Portaria 18/2012, art. 9º; item 12.5)</span></p></div>
+
+  <h2 id="formulario">Como preencher o Formulário de Informação de Renda</h2>
+  <p>É a página 5 do <a href="../documentos/anexo-v-renda.pdf">Anexo V</a>. Preencha todos os campos.</p>
+  <ol class="colunas">
+    <li><b>Campus:</b> Baturité. <b>Curso:</b> Técnico Integrado em Informática para Internet. Depois, seu nome, idade, telefone e a cidade e o estado de onde você vem.</li>
+    <li><b>Quantas pessoas moram em sua residência (incluindo você)?</b> O mesmo número do passo 1 e da pergunta 79 da ficha.</li>
+    <li><b>Tabela:</b> uma linha para cada pessoa que mora na casa, começando por você, inclusive quem não tem renda.
+      <ul>
+        <li><b>Nome, parentesco e idade.</b> Parentesco em relação a você: mãe, pai, irmão, avó etc. Na sua linha, escreva "candidato(a)".</li>
+        <li><b>Atividade:</b> o que a pessoa faz (diarista, agricultor, aposentada, estudante, do lar, desempregado etc.).</li>
+        <li><b>Situação:</b> a sigla da renda da pessoa:
+          <ul class="siglas-renda">
+            <li><b>TA</b> trabalhador(a) assalariado(a)</li>
+            <li><b>AR</b> atividade rural</li>
+            <li><b>AP</b> aposentado(a) ou pensionista</li>
+            <li><b>APL</b> autônomo(a) ou profissional liberal</li>
+            <li><b>RA-ABI</b> renda de aluguel ou arrendamento</li>
+            <li><b>SDC</b> sem documentos que comprovem a renda</li>
+          </ul></li>
+        <li><b>Valor bruto da renda:</b> a média do mês da pessoa (passos 2 e 3), sem o que não entra. Quem não tem renda: R$ 0,00.</li>
+        <li><b>Documentos de renda apresentados:</b> quais comprovantes daquela pessoa você está levando. O formulário diz "Anexo IV", mas a lista de documentos é a do Anexo V.</li>
+      </ul></li>
+    <li><b>Total de renda familiar:</b> a soma da coluna de valores, igual à média do passo 3.</li>
+    <li><b>Renda per capita:</b> o total dividido pelo número de pessoas (passo 4). Marque "Menor que 1 salário mínimo" ou "Maior que 1 salário mínimo". Se der exatamente R$ 1.621,00, você está dentro do limite (item 5.1, a, do edital): escreva ao lado "igual a 1 salário mínimo".</li>
+    <li><b>Assinatura</b> da pessoa candidata. Não preencha a parte "Para uso exclusivo do IFCE".</li>
+  </ol>
+
+  <footer>
+    <p>Página de apoio da Coordenadoria de Controle Acadêmico (CCA) do campus. Fontes: Edital nº 25/2026 (itens 5.1, 12.1.1, 12.4.3, 12.4.3.1 e 12.5, e Anexo V); Portaria Normativa MEC nº 18/2012 (arts. 2º, 7º e 9º); Decreto nº 12.797/2025 (salário mínimo de R$ 1.621,00 em 2026). Vale o edital.</p>
+    <p>Dúvidas: <a href="mailto:ingressos@baturite.ifce.edu.br">ingressos@baturite.ifce.edu.br</a> ou <a href="mailto:cca.baturite@ifce.edu.br">cca.baturite@ifce.edu.br</a>.</p>
+  </footer>
+</main>
+<script>
+  // Calculadora: tudo em centavos, sem enviar nem guardar nada.
+  (function () {
+    var SM = 162100; // salário mínimo de 2026, em centavos
+    var FAIXAS = [ // pergunta 80 da ficha, como está no sistema
+      [SM * 2, 'Acima de 1 até 2 salários mínimos'], [SM * 3, 'Acima de 2 até 3 salários mínimos'],
+      [SM * 4, 'Acima de 3 até 4 salários mínimos'], [SM * 5, 'Acima de 4 até 5 salários mínimos'],
+      [SM * 6, 'Acima de 5 até 6 salários mínimos']
+    ];
+    var rendas = document.getElementById('rendas'), res = document.getElementById('resultado'), pessoas = document.getElementById('pessoas');
+
+    function centavos(txt) {
+      var s = String(txt || '').replace(/[R$\s]/g, '');
+      if (!s) return 0;
+      if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+      else if ((s.match(/\./g) || []).length > 1 || /\.\d{3}$/.test(s)) s = s.replace(/\./g, '');
+      var v = Number(s);
+      return isFinite(v) && v > 0 ? Math.round(v * 100) : (v === 0 ? 0 : NaN);
+    }
+    function reais(c) {
+      var neg = c < 0; c = Math.abs(Math.round(c));
+      var r = Math.floor(c / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return '<span style="white-space: nowrap">' + (neg ? '-' : '') + 'R$ ' + r + ',' + ('0' + (c % 100)).slice(-2) + '</span>';
+    }
+    function renumerar() {
+      var fs = rendas.querySelectorAll('fieldset');
+      for (var i = 0; i < fs.length; i++) {
+        fs[i].querySelector('legend').textContent = 'Pessoa ' + (i + 1);
+        fs[i].querySelector('.tirar').hidden = fs.length === 1;
+      }
+    }
+    function novaPessoa() {
+      var f = document.createElement('fieldset');
+      f.className = 'pessoa';
+      f.innerHTML = '<legend></legend><div class="meses">' +
+        ['1º mês', '2º mês', '3º mês'].map(function (m) {
+          return '<label>' + m + '<input type="text" inputmode="decimal" autocomplete="off" placeholder="R$ 0,00"></label>';
+        }).join('') + '</div><button type="button" class="tirar">Tirar esta pessoa</button>';
+      f.querySelector('.tirar').addEventListener('click', function () { f.remove(); renumerar(); calcular(); });
+      rendas.appendChild(f);
+      renumerar();
+    }
+    function calcular() {
+      var n = parseInt(pessoas.value, 10), total = 0, erro = false;
+      var campos = rendas.querySelectorAll('input');
+      for (var i = 0; i < campos.length; i++) {
+        var c = centavos(campos[i].value);
+        campos[i].setAttribute('aria-invalid', isNaN(c) ? 'true' : 'false');
+        if (isNaN(c)) erro = true; else total += c;
+      }
+      res.className = 'resultado';
+      if (erro) { res.innerHTML = '<p>Algum valor não foi entendido. Escreva só números, como 1621 ou 1.621,00.</p>'; return; }
+      if (!n || n < 1) { res.innerHTML = '<p>Preencha o número de pessoas e a renda para ver o resultado.</p>'; return; }
+      var comRenda = 0, fs = rendas.querySelectorAll('fieldset');
+      for (var j = 0; j < fs.length; j++) {
+        var ins = fs[j].querySelectorAll('input'), algum = false;
+        for (var k = 0; k < ins.length; k++) if (centavos(ins[k].value) > 0) algum = true;
+        if (algum) comRenda++;
+      }
+      // média do mês e renda por pessoa arredondadas ao centavo, como numa conta feita à mão
+      var media = Math.round(total / 3), porPessoa = Math.round(total / (3 * n)), faixa;
+      if (media < SM) faixa = 'Menos de 1 Salário Mínimo (até R$ 1.621,00)';
+      else if (media === SM) faixa = '1 Salário Mínimo (R$ 1.621,00)';
+      else {
+        faixa = 'Acima de 6 salários mínimos';
+        for (var f = 0; f < FAIXAS.length; f++) if (media <= FAIXAS[f][0]) { faixa = FAIXAS[f][1]; break; }
+      }
+      var dentro = porPessoa <= SM;
+      var h = '<p>Total dos três meses: ' + reais(total) + '</p>' +
+        '<p>Renda da casa (média do mês): <b>' + reais(media) + '</b><br>Na pergunta 80 da ficha, marque: <b>' + faixa + '</b></p>' +
+        '<p class="grande">Renda por pessoa: ' + reais(porPessoa) + '</p>';
+      if (dentro) h += '<p>Até R$ 1.621,00: <b>dentro do limite</b> das vagas LB_ (LB_PPI, LB_Q, LB_PCD e LB_EP).</p>';
+      else h += '<p>Acima de R$ 1.621,00: pela conta, <b>passa do limite</b> das vagas LB_. Na ampla concorrência e nas vagas LI_, a renda não é comprovada. Em caso de dúvida, fale com a CCA (contatos no fim da página).</p>';
+      if (comRenda > n) h += '<p><b>Atenção:</b> há mais pessoas com renda (' + comRenda + ') do que pessoas na casa (' + n + '). Confira os números.</p>';
+      h += '<p class="nota">Conta de apoio. Quem confere a renda é a CCA, com os documentos.</p>';
+      res.className = 'resultado ' + (dentro ? 'dentro' : 'acima');
+      res.innerHTML = h;
+    }
+    document.getElementById('mais').addEventListener('click', function () { novaPessoa(); rendas.lastChild.querySelector('input').focus(); });
+    rendas.addEventListener('input', calcular);
+    pessoas.addEventListener('input', calcular);
+    novaPessoa();
+  })();
+</script>
+</body>
+</html>
