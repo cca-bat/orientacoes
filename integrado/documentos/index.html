@@ -72,6 +72,13 @@
   article.vaga:target > header h3 { background: var(--ambar-claro); color: var(--ambar); padding: 0 8px; border-radius: 6px; }
   article.vaga:target > ul.check { border: 2px solid var(--ambar); }
   .filtro { display: none; }
+  .oc { display: inline-block; margin: 0 2px 0 6px; padding: 1px 7px; background: #fff0a3; color: #4a3800; border: 1px solid #d9b000;
+    border-radius: 6px; font-size: 12px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; vertical-align: 1px; }
+  .soma { margin: 8px 0 0; padding: 9px 14px; background: var(--verde-claro); color: var(--verde-escuro); border: 1px solid #b9dcc3; border-bottom: 0;
+    border-radius: 12px 12px 0 0; font-size: 15px; font-weight: 600; }
+  .soma a { color: var(--verde-escuro); }
+  .soma + ul.check { margin-top: 0; border-radius: 0 0 12px 12px; }
+  article.vaga:target .soma { border: 2px solid var(--ambar); border-bottom: 0; }
   .sua { display: none; font-size: 13px; font-weight: 650; color: var(--ambar); }
   article.vaga:target .sua { display: inline; }
 
@@ -86,7 +93,7 @@
   footer p { margin: 0 0 6px; }
 
   @media print {
-    @page { size: A4; margin: 11mm 12mm; }
+    @page { size: A4; margin: 10mm 12mm; }
     body { background: #fff; font-size: 10pt; line-height: 1.35; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     main { max-width: none; padding: 0; }
     .faixa { background: none; color: var(--tinta); border-bottom: 2px solid var(--verde); }
@@ -94,7 +101,7 @@
     .sobre { font-size: 8pt; }
     h1 { font-size: 16pt; margin: 0 0 2px; }
     .faixa p.curso { font-size: 9.5pt; }
-    h2 { font-size: 12pt; margin: 10px 0 3px; break-after: avoid; }
+    h2 { font-size: 12pt; margin: 8px 0 3px; break-after: avoid; }
     h3 { font-size: 10.5pt; }
     p { margin: 0 0 4px; }
     .nota, .item { font-size: 8.5pt; }
@@ -106,7 +113,7 @@
     ol.antes li { margin: 0 0 3px; }
     .so-tela, .botoes, .siglas, details.mais { display: none !important; }
     ul.check { border-radius: 0; }
-    ul.check label { padding: 3px 8px; gap: 8px; }
+    ul.check label { padding: 2px 8px; gap: 8px; }
     ul.check input { width: 13px; height: 13px; margin-top: 1px; }
     ul.check .quem { font-size: 7.5pt; }
     li.grupo { padding: 3px 8px 1px; }
@@ -118,6 +125,10 @@
     article.vaga > header p { font-size: 8.5pt; }
     article.vaga:target > header h3 { background: none; color: inherit; padding: 0; }
     article.vaga:target > ul.check { border: 1px solid var(--linha); }
+    .oc { margin-left: 4px; padding: 0 4px; font-size: 7pt; border-radius: 3px; }
+    .soma { margin-top: 3px; padding: 2px 8px; font-size: 8.5pt; border-radius: 0; }
+    .soma + ul.check { border-radius: 0; }
+    article.vaga:target .soma { border: 1px solid #b9dcc3; border-bottom: 0; }
     ul.check > li { break-inside: avoid; }
     /* aberta a partir da consulta (#LB_PPI etc.), a impressão leva só o bloco da vaga */
     main:has(article.vaga:target) article.vaga:not(:target) { display: none; }
@@ -129,6 +140,7 @@
     a { color: inherit; text-decoration: none; }
     footer { margin-top: 8px; padding-top: 4px; font-size: 8pt; }
     footer p { margin: 0 0 2px; }
+    footer p:last-child { display: none; }   /* a data já sai no quadro "Quando" */
   }
 </style>
 </head>
@@ -157,7 +169,7 @@
   <ol class="antes">
     <li><b>Preencha a ficha de pré-matrícula.</b> Aprovados(as): antes de ir ao campus. Classificáveis e chamada pública: só depois de ocupar uma vaga, no próprio dia.
       <span class="so-tela"><br><a href="https://forms.gle/1CSkatPkRSpAwiTe9" target="_blank" rel="noopener">Abrir a ficha de pré-matrícula</a></span></li>
-    <li><b>Leve original e cópia de todos os documentos</b>, frente e verso quando houver. O campus não tira cópias: sem elas, a pré-matrícula não é concluída. <span class="item">(item 12.4)</span></li>
+    <li><b>Leve original e cópia</b> dos documentos marcados com <span class="oc">ORIGINAL E CÓPIA</span>, frente e verso quando houver. O campus não tira cópias: sem elas, a pré-matrícula não é concluída. <span class="item">(item 12.4)</span></li>
     <li><b>Menores de 18 anos</b> só fazem a pré-matrícula com o pai, a mãe ou o responsável legal, que leva documento oficial em que constem RG e CPF. <span class="item">(12.6.1)</span></li>
   </ol>
   <div class="botoes">
@@ -166,10 +178,12 @@
   </div>
 
   <h2 id="todos">Documentos de todos</h2>
-  <p class="nota">Ampla concorrência e vagas de cota. Marque o que já separou.</p>
+  <p class="nota">Ampla concorrência e vagas de cota. Marque o que já separou. <span class="oc">ORIGINAL E CÓPIA</span> = leve o original e uma cópia.</p>
   <ul class="check">
     <li><label><input type="checkbox"><span><b>Ficha de pré-matrícula</b>, preenchida no formulário on-line.</span></label></li>
-    <li><label><input type="checkbox"><span><b>Documento oficial com foto</b>: RG, CIN (nova carteira de identidade), CNH, passaporte ou outro da lista abaixo. <span class="item">(12.4.2, a)</span></span></label>
+    <li><label><input type="checkbox"><span><span class="quem">Menor de 18 anos</span><b>Documento do responsável legal</b><span class="oc">ORIGINAL E CÓPIA</span> em que constem RG e CPF. <span class="item">(12.6.1)</span></span></label></li>
+    <li><label><input type="checkbox"><span><b>2 fotos 3x4</b>, recentes e iguais. <span class="item">(12.4.2, g)</span></span></label></li>
+    <li><label><input type="checkbox"><span><b>Documento oficial com foto</b><span class="oc">ORIGINAL E CÓPIA</span> <b>Dê preferência ao RG ou à CIN</b> (nova carteira de identidade). Também valem CNH, passaporte e os outros da lista abaixo. <span class="item">(12.4.2, a)</span></span></label>
       <details class="mais" style="margin: 0 14px 10px 48px"><summary>Quais documentos valem e quais não valem</summary>
         <p style="margin: 6px 0 0"><b>Valem</b> <span class="item">(12.3.1)</span>:</p>
         <ul>
@@ -189,20 +203,19 @@
           <li>cópia, mesmo autenticada, ou foto do documento no lugar do original.</li>
         </ul>
       </details></li>
-    <li><label><input type="checkbox"><span><b>CPF</b>. <span class="item">(12.4.2, b)</span></span></label></li>
-    <li><label><input type="checkbox"><span><b>Comprovante de endereço</b>. <span class="item">(12.4.2, c)</span></span></label></li>
-    <li><label><input type="checkbox"><span><b>Histórico escolar do ensino fundamental</b>, com todos os anos, do 1º ao 9º. <span class="item">(12.4.2, f)</span></span></label></li>
-    <li><label><input type="checkbox"><span><b>Certificado de conclusão do ensino fundamental</b> (ou o do Encceja ou de exame estadual). <span class="item">(12.4.2, f)</span></span></label></li>
-    <li><label><input type="checkbox"><span><b>2 fotos 3x4</b>, recentes e iguais. <span class="item">(12.4.2, g)</span></span></label></li>
+    <li><label><input type="checkbox"><span><b>CPF</b><span class="oc">ORIGINAL E CÓPIA</span> <span class="item">(12.4.2, b)</span></span></label></li>
+    <li><label><input type="checkbox"><span><b>Comprovante de endereço</b><span class="oc">ORIGINAL E CÓPIA</span> <span class="item">(12.4.2, c)</span></span></label></li>
+    <li><label><input type="checkbox"><span><b>Histórico escolar do ensino fundamental</b><span class="oc">ORIGINAL E CÓPIA</span> com todos os anos, do 1º ao 9º. <span class="item">(12.4.2, f)</span></span></label></li>
+    <li><label><input type="checkbox"><span><b>Certificado de conclusão do ensino fundamental</b><span class="oc">ORIGINAL E CÓPIA</span> (ou o do Encceja ou de exame estadual). <span class="item">(12.4.2, f)</span></span></label></li>
   </ul>
 
   <h2 id="seu-caso">Se for o seu caso</h2>
   <ul class="check">
-    <li><label><input type="checkbox"><span><span class="quem">Menor de 18 anos</span><b>Documento do responsável legal</b> em que constem RG e CPF, em original e cópia. <span class="item">(12.6.1)</span></span></label></li>
-    <li><label><input type="checkbox"><span><span class="quem">Ainda não tem RG nem CIN</span><b>Certidão de nascimento ou de casamento</b>, no lugar do documento com foto. A carteira de identidade deve ser entregue <b>até 27/01/2027</b>. <span class="item">(12.4.2, a, I e II)</span></span></label></li>
-    <li><label><input type="checkbox"><span><span class="quem">Ainda não recebeu da escola o histórico completo ou o certificado</span><b>Histórico parcial</b> (completo até o 8º ano) e <b>declaração da escola</b>, assinada e carimbada, com todas as notas do 9º ano obtidas até a inscrição. O histórico completo e o certificado devem ser entregues <b>até 27/01/2027</b>. <span class="item">(12.4.2.1 e 12.4.2.3)</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="quem">Menor de 18 anos</span><b>Documento do responsável legal</b><span class="oc">ORIGINAL E CÓPIA</span> em que constem RG e CPF. <span class="item">(12.6.1)</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="quem">Ainda não tem RG nem CIN</span><b>Certidão de nascimento ou de casamento</b><span class="oc">ORIGINAL E CÓPIA</span> no lugar do documento com foto. A carteira de identidade deve ser entregue <b>até 27/01/2027</b>. <span class="item">(12.4.2, a, I e II)</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="quem">Ainda não recebeu da escola o histórico completo ou o certificado</span><b>Histórico parcial</b> (completo até o 8º ano) <b>e declaração da escola</b><span class="oc">ORIGINAL E CÓPIA</span> assinada e carimbada, com todas as notas do 9º ano obtidas até a inscrição. O histórico completo e o certificado devem ser entregues <b>até 27/01/2027</b>. <span class="item">(12.4.2.1 e 12.4.2.3)</span></span></label></li>
     <li><label><input type="checkbox"><span><span class="quem">18 anos ou mais</span><b>Certidão de quitação eleitoral</b>, emitida no site do <a href="https://www.tse.jus.br/" target="_blank" rel="noopener">TSE</a> ou num cartório eleitoral. <span class="item">(12.4.2, e)</span></span></label></li>
-    <li><label><input type="checkbox"><span><span class="quem">Homem nascido de 1981 a 2007</span><b>Quitação com o serviço militar</b>: certificado de reservista, de dispensa de incorporação (CDI), de alistamento militar (CAM, dentro da validade) ou de isenção. <span class="item">(12.4.2, d)</span></span></label></li>
+    <li><label><input type="checkbox"><span><span class="quem">Homem nascido de 1981 a 2007</span><b>Quitação com o serviço militar</b><span class="oc">ORIGINAL E CÓPIA</span> certificado de reservista, de dispensa de incorporação (CDI), de alistamento militar (CAM, dentro da validade) ou de isenção. <span class="item">(12.4.2, d)</span></span></label></li>
   </ul>
 
   <h2 id="cotas">Vagas de cota: documentos a mais</h2>
@@ -217,81 +230,88 @@
 
   <article class="vaga" id="LB_PPI">
     <header><h3>LB_PPI</h3><p>renda até 1 salário mínimo por pessoa · pretos, pardos e indígenas</p><span class="sua">sua vaga</span></header>
+    <p class="soma">Leve os <a href="#todos">documentos de todos</a> (e os de <a href="#seu-caso">Se for o seu caso</a>) <b>e mais estes</b>:</p>
     <ul class="check">
       <li><label><input type="checkbox"><span><b>Formulário de informação de renda</b> (<a href="anexo-v-renda.pdf">Anexo V</a>), preenchido e assinado. <span class="item">(12.4.3, b)</span></span></label></li>
-      <li><label><input type="checkbox"><span><b>Comprovantes de renda</b> de quem mora na casa (opções no Anexo V; o comprovante do CadÚnico é uma delas). Sem comprovante, a <b>declaração de renda</b> do Anexo V substitui.<span class="so-tela"> <a href="../renda/">Como calcular a renda</a></span></span></label></li>
+      <li><label><input type="checkbox"><span><b>Comprovantes de renda</b><span class="oc">ORIGINAL E CÓPIA</span> de quem mora na casa (opções no Anexo V; o comprovante do CadÚnico é uma delas). Sem comprovante, a <b>declaração de renda</b> do Anexo V substitui.<span class="so-tela"> <a href="../renda/">Como calcular a renda</a></span></span></label></li>
       <li><label><input type="checkbox"><span><span class="quem">Pretos e pardos</span><b>Confirmação da autodeclaração</b> pela comissão, em 2/12, às 9h. Não precisa levar formulário.<span class="so-tela"> <a href="#banca">Saiba mais</a></span> <span class="item">(5.7.1 e 12.4.5)</span></span></label></li>
       <li><label><input type="checkbox"><span><span class="quem">Indígenas</span><b>Declaração de cor/raça ou etnia</b> (<a href="anexo-vi-cor-raca-etnia.pdf">Anexo VI</a>). <span class="item">(12.4.6, b)</span></span></label></li>
       <li class="grupo"><p>Indígenas, basta um dos dois <span class="item">(12.4.6, c e d)</span>:</p>
         <ul class="check">
-          <li><label><input type="checkbox"><span><b>Declaração da comunidade</b>, assinada por três lideranças, com cópia do documento de identidade e do CPF delas.</span></label></li>
-          <li><label><input type="checkbox"><span><b>RANI</b> (Registro Administrativo de Nascimento de Indígena).</span></label></li>
+          <li><label><input type="checkbox"><span><b>Declaração da comunidade</b><span class="oc">ORIGINAL E CÓPIA</span> assinada por três lideranças, com cópia do documento de identidade e do CPF delas.</span></label></li>
+          <li><label><input type="checkbox"><span><b>RANI</b><span class="oc">ORIGINAL E CÓPIA</span> (Registro Administrativo de Nascimento de Indígena).</span></label></li>
         </ul></li>
     </ul>
   </article>
 
   <article class="vaga" id="LB_Q">
     <header><h3>LB_Q</h3><p>renda até 1 salário mínimo por pessoa · quilombolas</p><span class="sua">sua vaga</span></header>
+    <p class="soma">Leve os <a href="#todos">documentos de todos</a> (e os de <a href="#seu-caso">Se for o seu caso</a>) <b>e mais estes</b>:</p>
     <ul class="check">
       <li><label><input type="checkbox"><span><b>Formulário de informação de renda</b> (<a href="anexo-v-renda.pdf">Anexo V</a>), preenchido e assinado. <span class="item">(12.4.3, b)</span></span></label></li>
-      <li><label><input type="checkbox"><span><b>Comprovantes de renda</b> de quem mora na casa (opções no Anexo V; o comprovante do CadÚnico é uma delas). Sem comprovante, a <b>declaração de renda</b> do Anexo V substitui.<span class="so-tela"> <a href="../renda/">Como calcular a renda</a></span></span></label></li>
+      <li><label><input type="checkbox"><span><b>Comprovantes de renda</b><span class="oc">ORIGINAL E CÓPIA</span> de quem mora na casa (opções no Anexo V; o comprovante do CadÚnico é uma delas). Sem comprovante, a <b>declaração de renda</b> do Anexo V substitui.<span class="so-tela"> <a href="../renda/">Como calcular a renda</a></span></span></label></li>
       <li><label><input type="checkbox"><span><b>Declaração quilombola (autodefinição)</b> (<a href="anexo-vii-quilombola.pdf">Anexo VII</a>). <span class="item">(12.4.7, b)</span></span></label></li>
       <li><label><input type="checkbox"><span><b>Declaração de pertencimento à comunidade quilombola</b> (na mesma folha do Anexo VII), assinada pelo presidente da associação da comunidade ou, se não houver associação, por três lideranças. <span class="item">(12.4.7, c)</span></span></label></li>
-      <li><label><input type="checkbox"><span><b>Certificação da comunidade pela Fundação Cultural Palmares</b>. <span class="item">(12.4.7, d)</span></span></label></li>
+      <li><label><input type="checkbox"><span><b>Certificação da comunidade pela Fundação Cultural Palmares</b><span class="oc">ORIGINAL E CÓPIA</span> <span class="item">(12.4.7, d)</span></span></label></li>
     </ul>
   </article>
 
   <article class="vaga" id="LB_PCD">
     <header><h3>LB_PCD</h3><p>renda até 1 salário mínimo por pessoa · pessoas com deficiência</p><span class="sua">sua vaga</span></header>
+    <p class="soma">Leve os <a href="#todos">documentos de todos</a> (e os de <a href="#seu-caso">Se for o seu caso</a>) <b>e mais estes</b>:</p>
     <ul class="check">
       <li><label><input type="checkbox"><span><b>Formulário de informação de renda</b> (<a href="anexo-v-renda.pdf">Anexo V</a>), preenchido e assinado. <span class="item">(12.4.3, b)</span></span></label></li>
-      <li><label><input type="checkbox"><span><b>Comprovantes de renda</b> de quem mora na casa (opções no Anexo V; o comprovante do CadÚnico é uma delas). Sem comprovante, a <b>declaração de renda</b> do Anexo V substitui.<span class="so-tela"> <a href="../renda/">Como calcular a renda</a></span></span></label></li>
+      <li><label><input type="checkbox"><span><b>Comprovantes de renda</b><span class="oc">ORIGINAL E CÓPIA</span> de quem mora na casa (opções no Anexo V; o comprovante do CadÚnico é uma delas). Sem comprovante, a <b>declaração de renda</b> do Anexo V substitui.<span class="so-tela"> <a href="../renda/">Como calcular a renda</a></span></span></label></li>
       <li class="grupo"><p>Basta um dos dois <span class="item">(12.4.4, b e c)</span>:</p>
         <ul class="check">
-          <li><label><input type="checkbox"><span><b>Laudo médico</b> emitido nos últimos 12 meses, assinado e carimbado, em que conste a palavra "deficiência" e o tipo de deficiência.</span></label></li>
-          <li><label><input type="checkbox"><span><b>Comprovante do BPC</b> (Benefício de Prestação Continuada) para pessoa com deficiência.</span></label></li>
+          <li><label><input type="checkbox"><span><b>Laudo médico</b><span class="oc">ORIGINAL E CÓPIA</span> emitido nos últimos 12 meses, assinado e carimbado, em que conste a palavra "deficiência" e o tipo de deficiência.</span></label></li>
+          <li><label><input type="checkbox"><span><b>Comprovante do BPC</b><span class="oc">ORIGINAL E CÓPIA</span> (Benefício de Prestação Continuada) para pessoa com deficiência.</span></label></li>
         </ul></li>
     </ul>
   </article>
 
   <article class="vaga" id="LB_EP">
     <header><h3>LB_EP</h3><p>renda até 1 salário mínimo por pessoa · escola pública</p><span class="sua">sua vaga</span></header>
+    <p class="soma">Leve os <a href="#todos">documentos de todos</a> (e os de <a href="#seu-caso">Se for o seu caso</a>) <b>e mais estes</b>:</p>
     <ul class="check">
       <li><label><input type="checkbox"><span><b>Formulário de informação de renda</b> (<a href="anexo-v-renda.pdf">Anexo V</a>), preenchido e assinado. <span class="item">(12.4.3, b)</span></span></label></li>
-      <li><label><input type="checkbox"><span><b>Comprovantes de renda</b> de quem mora na casa (opções no Anexo V; o comprovante do CadÚnico é uma delas). Sem comprovante, a <b>declaração de renda</b> do Anexo V substitui.<span class="so-tela"> <a href="../renda/">Como calcular a renda</a></span></span></label></li>
+      <li><label><input type="checkbox"><span><b>Comprovantes de renda</b><span class="oc">ORIGINAL E CÓPIA</span> de quem mora na casa (opções no Anexo V; o comprovante do CadÚnico é uma delas). Sem comprovante, a <b>declaração de renda</b> do Anexo V substitui.<span class="so-tela"> <a href="../renda/">Como calcular a renda</a></span></span></label></li>
     </ul>
   </article>
 
   <article class="vaga" id="LI_PPI">
     <header><h3>LI_PPI</h3><p>qualquer renda · pretos, pardos e indígenas</p><span class="sua">sua vaga</span></header>
+    <p class="soma">Leve os <a href="#todos">documentos de todos</a> (e os de <a href="#seu-caso">Se for o seu caso</a>) <b>e mais estes</b>:</p>
     <ul class="check">
       <li class="texto">Não precisa comprovar renda.</li>
       <li><label><input type="checkbox"><span><span class="quem">Pretos e pardos</span><b>Confirmação da autodeclaração</b> pela comissão, em 2/12, às 9h. Não precisa levar formulário.<span class="so-tela"> <a href="#banca">Saiba mais</a></span> <span class="item">(5.7.1 e 12.4.5)</span></span></label></li>
       <li><label><input type="checkbox"><span><span class="quem">Indígenas</span><b>Declaração de cor/raça ou etnia</b> (<a href="anexo-vi-cor-raca-etnia.pdf">Anexo VI</a>). <span class="item">(12.4.6, b)</span></span></label></li>
       <li class="grupo"><p>Indígenas, basta um dos dois <span class="item">(12.4.6, c e d)</span>:</p>
         <ul class="check">
-          <li><label><input type="checkbox"><span><b>Declaração da comunidade</b>, assinada por três lideranças, com cópia do documento de identidade e do CPF delas.</span></label></li>
-          <li><label><input type="checkbox"><span><b>RANI</b> (Registro Administrativo de Nascimento de Indígena).</span></label></li>
+          <li><label><input type="checkbox"><span><b>Declaração da comunidade</b><span class="oc">ORIGINAL E CÓPIA</span> assinada por três lideranças, com cópia do documento de identidade e do CPF delas.</span></label></li>
+          <li><label><input type="checkbox"><span><b>RANI</b><span class="oc">ORIGINAL E CÓPIA</span> (Registro Administrativo de Nascimento de Indígena).</span></label></li>
         </ul></li>
     </ul>
   </article>
 
   <article class="vaga" id="LI_PCD">
     <header><h3>LI_PCD</h3><p>qualquer renda · pessoas com deficiência</p><span class="sua">sua vaga</span></header>
+    <p class="soma">Leve os <a href="#todos">documentos de todos</a> (e os de <a href="#seu-caso">Se for o seu caso</a>) <b>e mais estes</b>:</p>
     <ul class="check">
       <li class="texto">Não precisa comprovar renda.</li>
       <li class="grupo"><p>Basta um dos dois <span class="item">(12.4.4, b e c)</span>:</p>
         <ul class="check">
-          <li><label><input type="checkbox"><span><b>Laudo médico</b> emitido nos últimos 12 meses, assinado e carimbado, em que conste a palavra "deficiência" e o tipo de deficiência.</span></label></li>
-          <li><label><input type="checkbox"><span><b>Comprovante do BPC</b> (Benefício de Prestação Continuada) para pessoa com deficiência.</span></label></li>
+          <li><label><input type="checkbox"><span><b>Laudo médico</b><span class="oc">ORIGINAL E CÓPIA</span> emitido nos últimos 12 meses, assinado e carimbado, em que conste a palavra "deficiência" e o tipo de deficiência.</span></label></li>
+          <li><label><input type="checkbox"><span><b>Comprovante do BPC</b><span class="oc">ORIGINAL E CÓPIA</span> (Benefício de Prestação Continuada) para pessoa com deficiência.</span></label></li>
         </ul></li>
     </ul>
   </article>
 
   <article class="vaga" id="LI_EP">
     <header><h3>LI_EP</h3><p>qualquer renda · escola pública</p><span class="sua">sua vaga</span></header>
+    <p class="soma">Leve os <a href="#todos">documentos de todos</a> (e os de <a href="#seu-caso">Se for o seu caso</a>). <b>Só esses.</b></p>
     <ul class="check">
-      <li class="texto">Nenhum documento a mais: só os de todos. A escola pública é conferida no histórico. Não precisa comprovar renda.</li>
+      <li class="texto">Nenhum documento a mais. A escola pública é conferida no histórico. Não precisa comprovar renda.</li>
     </ul>
   </article>
 
