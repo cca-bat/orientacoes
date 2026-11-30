@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Cronograma da pré-matrícula: Técnico Integrado em Informática para Internet | IFCE campus Baturité</title>
+<style>
+  :root {
+    --fundo: #f5f4ee; --papel: #ffffff; --tinta: #1b2420; --suave: #56615b; --linha: #dcdfd8;
+    --verde: #1f6b3a; --verde-escuro: #154d29; --verde-claro: #e4f1e7;
+    --ambar: #7a4d00; --ambar-claro: #fdf0d2; --foco: #0b57d0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 12px; }
+  body { margin: 0; background: var(--fundo); color: var(--tinta);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
+  a { color: var(--verde); text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+  .faixa { background: var(--verde); color: #fff; }
+  .faixa div { max-width: 680px; margin: 0 auto; padding: 22px 16px 20px; }
+  .sobre { margin: 0 0 6px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
+  h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; letter-spacing: -.01em; }
+  .faixa p.curso { margin: 0; font-size: 15px; opacity: .92; }
+  h2 { margin: 30px 0 6px; font-size: 20px; line-height: 1.3; }
+  h3 { margin: 0; font-size: 17px; line-height: 1.3; }
+  p { margin: 0 0 8px; }
+  .nota { font-size: 14.5px; color: var(--suave); }
+  .item { font-size: 13px; color: var(--suave); }
+
+  .quadro { padding: 14px 16px; background: var(--papel); border: 1px solid var(--linha); border-left: 4px solid var(--verde); border-radius: 0 10px 10px 0; }
+  .quadro h2 { margin-top: 0; }
+  .quadro ul { margin: 0 0 10px; padding-left: 20px; }
+  .quadro li { margin: 4px 0; }
+  .atualizado { margin: 8px 0 0; font-size: 13px; color: var(--suave); }
+
+  .botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .botao { display: inline-block; padding: 11px 16px; text-align: center; text-decoration: none; font: inherit; font-weight: 650;
+    background: var(--verde); color: #fff; border: 2px solid var(--verde); border-radius: 10px; cursor: pointer; }
+  .botao.claro { background: var(--papel); color: var(--verde); }
+
+  .proxima { margin: 16px 0 0; padding: 10px 14px; background: var(--ambar-claro); border: 1px solid #e8cf98; border-radius: 10px; font-weight: 600; color: var(--ambar); }
+  .proxima a { color: var(--ambar); }
+
+  ol.linha { list-style: none; margin: 10px 0 0; padding: 0; }
+  li.etapa { display: grid; grid-template-columns: 92px 1fr; gap: 0 12px; padding: 13px 14px; background: var(--papel);
+    border: 1px solid var(--linha); border-radius: 12px; margin-bottom: 10px; }
+  .data { margin: 0; line-height: 1.25; }
+  .data b { display: block; font-size: 17px; }
+  .data span { display: block; font-size: 13px; color: var(--suave); }
+  .data .hora { margin-top: 3px; color: var(--tinta); font-weight: 600; }
+  .corpo p { margin: 4px 0 0; }
+  .quem { display: inline-block; margin: 3px 6px 0 0; padding: 0 8px; border-radius: 999px; background: var(--verde-claro); color: var(--verde-escuro);
+    font-size: 12.5px; font-weight: 650; }
+  .se { font-weight: 650; }
+  .estado { display: none; margin-left: 6px; padding: 0 8px; border-radius: 6px; font-size: 12.5px; font-weight: 700; vertical-align: 2px; white-space: nowrap; }
+  li.etapa.passou { background: transparent; border-style: dashed; }
+  li.etapa.passou > * { opacity: .55; }
+  li.etapa.passou .estado { display: inline-block; background: #eceee9; color: var(--suave); }
+  li.etapa.agora { border: 2px solid var(--ambar); }
+  li.etapa.agora .estado, li.etapa.seguinte .estado { display: inline-block; background: var(--ambar-claro); color: var(--ambar); }
+  li.etapa.seguinte { border: 2px solid var(--verde); }
+  li.etapa.seguinte .estado { background: var(--verde-claro); color: var(--verde-escuro); }
+  .dias { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; padding: 0; list-style: none; }
+  .dias li { padding: 3px 9px; border: 1px solid var(--linha); border-radius: 8px; font-size: 14px; line-height: 1.3; text-align: center; }
+  .dias li span { display: block; font-size: 12px; color: var(--suave); }
+
+  footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 14px; color: var(--suave); }
+  footer p { margin: 0 0 6px; }
+
+  @media (max-width: 420px) {
+    li.etapa { grid-template-columns: 1fr; }
+    .data { margin-bottom: 4px; }
+    .data b, .data span { display: inline; }
+    .data span::before { content: " · "; }
+    .data .hora { display: block; margin-top: 0; }
+    .data .hora::before { content: none; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 10mm 12mm; }
+    body { background: #fff; font-size: 9.5pt; line-height: 1.3; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    main { max-width: none; padding: 0; }
+    .faixa { background: none; color: var(--tinta); border-bottom: 2px solid var(--verde); }
+    .faixa div { max-width: none; padding: 0 0 5px; }
+    .sobre { font-size: 8pt; }
+    h1 { font-size: 16pt; margin: 0 0 2px; }
+    .faixa p.curso { font-size: 9.5pt; }
+    h2 { font-size: 11.5pt; margin: 6px 0 2px; }
+    h3 { font-size: 10pt; }
+    .nota, .item { font-size: 8pt; }
+    .quadro { margin-top: 6px; padding: 5px 9px; border-radius: 0; }
+    .quadro ul { margin: 0 0 3px; }
+    .quadro li { margin: 0; }
+    .atualizado { margin-top: 2px; font-size: 8pt; }
+    .botoes, .proxima, .so-tela { display: none !important; }
+    ol.linha { margin-top: 4px; }
+    li.etapa { grid-template-columns: 30mm 1fr; padding: 3px 8px; margin: 0; border-radius: 0; border-width: 1px 1px 0 !important; border-style: solid !important;
+      border-color: var(--linha) !important; background: #fff !important; break-inside: avoid; }
+    li.etapa:last-child { border-bottom-width: 1px !important; }
+    li.etapa > * { opacity: 1 !important; }
+    .estado { display: none !important; }
+    .data b { font-size: 10pt; }
+    .data span { font-size: 8pt; }
+    .corpo p { margin: 1px 0 0; }
+    .quem { margin-top: 1px; padding: 0 6px; font-size: 7.5pt; }
+    .dias { margin: 2px 0 0; gap: 4px; }
+    .dias li { padding: 0 6px; font-size: 8.5pt; }
+    .dias li span { display: inline; font-size: 7.5pt; }
+    a { color: inherit; text-decoration: none; }
+    footer { margin-top: 6px; padding-top: 3px; font-size: 8pt; }
+    footer p { margin: 0 0 1px; }
+  }
+</style>
+</head>
+<body>
+<header class="faixa"><div>
+  <p class="sobre">IFCE campus Baturité · Edital nº 25/2026</p>
+  <h1>Cronograma da pré-matrícula</h1>
+  <p class="curso">Técnico Integrado em Informática para Internet · Processo Seletivo 2027.1</p>
+</div></header>
+<main>
+
+  <section class="quadro" aria-labelledby="t-onde">
+    <h2 id="t-onde">Onde saem as convocações</h2>
+    <ul>
+      <li><a href="https://portal.ifce.edu.br/campus/reitoria/estude-no-ifce/processo-seletivo-20271-cursos-tecnicos-multicampi-2/" target="_blank" rel="noopener">Página do processo seletivo</a>, no portal do IFCE <span class="item">(Anexo II)</span></li>
+      <li>Instagram do campus: <a href="https://www.instagram.com/ifcebaturiteoficial/" target="_blank" rel="noopener">@ifcebaturiteoficial</a></li>
+    </ul>
+    <p class="nota">As datas podem mudar <span class="item">(item 16.6)</span>. Se mudarem, a mudança sai nesses dois lugares. Vale o edital.</p>
+    <p class="atualizado">Atualizado em 30 de novembro de 2026.</p>
+  </section>
+
+  <div class="botoes">
+    <a class="botao" href="../documentos/">Ver a lista de documentos</a>
+    <a class="botao claro" href="https://cca-bat.github.io/resultado-2027-1/" target="_blank" rel="noopener">Consultar o resultado pelo nome</a>
+    <button type="button" class="botao claro" onclick="window.print()">Imprimir</button>
+  </div>
+
+  <p class="proxima" id="proxima" hidden></p>
+
+  <h2>Etapas</h2>
+  <p class="nota so-tela" id="legenda" hidden>As etapas que já passaram ficam em cinza, pela data do seu celular ou computador.</p>
+  <ol class="linha">
+
+    <li class="etapa" id="resultado" data-ini="2026-11-27" data-fim="2026-11-27">
+      <p class="data"><b>27/11</b><span>sexta-feira</span></p>
+      <div class="corpo">
+        <h3>Resultado final<span class="estado"></span></h3>
+        <span class="quem">Todos</span>
+        <p>Aprovados(as) e classificáveis, no <a href="https://qselecao.ifce.edu.br/concurso.aspx?cod_concurso=9572" target="_blank" rel="noopener">Q-seleção</a>. Para ver a sua situação e a sua vaga, <a href="https://cca-bat.github.io/resultado-2027-1/" target="_blank" rel="noopener">consulte pelo nome</a>. <span class="item">(Anexo III)</span></p>
+      </div>
+    </li>
+
+    <li class="etapa" id="pre-matricula" data-ini="2026-12-01" data-fim="2026-12-03">
+      <p class="data"><b>1º a 3/12</b><span>terça a quinta</span><span class="hora">9h às 12h e 13h às 16h</span></p>
+      <div class="corpo">
+        <h3>Pré-matrícula dos aprovados(as)<span class="estado"></span></h3>
+        <span class="quem">Aprovados(as)</span>
+        <p>No campus. Antes de ir, preencha a <a href="https://forms.gle/1CSkatPkRSpAwiTe9" target="_blank" rel="noopener">ficha de pré-matrícula</a>. Leve original e cópia dos <a href="../documentos/">documentos</a>: o campus não tira cópias. Menores de 18 anos vão com o pai, a mãe ou o responsável legal. <span class="item">(cronograma do campus; itens 12.4 e 12.6.1)</span></p>
+      </div>
+    </li>
+
+    <li class="etapa" id="banca" data-ini="2026-12-02" data-fim="2026-12-02">
+      <p class="data"><b>2/12</b><span>quarta-feira</span><span class="hora">9h, chegada até 11h30</span></p>
+      <div class="corpo">
+        <h3>Confirmação da autodeclaração (heteroidentificação)<span class="estado"></span></h3>
+        <span class="quem">Pretos e pardos das listas LB_PPI e LI_PPI</span><span class="quem">aprovados(as) e classificáveis</span>
+        <p>No campus. Classificáveis vão mesmo ainda sem vaga. A presença é pessoal: essa etapa não pode ser feita por outra pessoa. Menores de 18 anos vão com o responsável legal. Aprovados(as) podem fazer a pré-matrícula no mesmo dia. Indígenas não passam por essa etapa. <a href="../documentos/#banca">Saiba mais</a> <span class="item">(cronograma do campus; itens 5.7.1, 5.7.1.3 e 16.8)</span></p>
+      </div>
+    </li>
+
+    <li class="etapa" id="resultado-banca" data-ini="2026-12-03" data-fim="2026-12-03">
+      <p class="data"><b>3/12</b><span>quinta-feira</span></p>
+      <div class="corpo">
+        <h3>Resultado da confirmação da autodeclaração<span class="estado"></span></h3>
+        <span class="quem">Pretos e pardos das listas LB_PPI e LI_PPI</span>
+        <p>No portal do IFCE e no Instagram do campus. <span class="item">(cronograma do campus)</span></p>
+      </div>
+    </li>
+
+    <li class="etapa" id="recurso" data-ini="2026-12-04" data-fim="2026-12-04">
+      <p class="data"><b>4/12</b><span>sexta-feira</span></p>
+      <div class="corpo">
+        <h3>Recurso da confirmação da autodeclaração<span class="estado"></span></h3>
+        <span class="quem">Quem não teve a autodeclaração confirmada</span>
+        <p>Prazo para o recurso, que cabe uma única vez e é avaliado por uma comissão recursal. A comissão explica no dia da confirmação como entrar com o recurso. Dúvidas: <a href="mailto:clh@baturite.ifce.edu.br">clh@baturite.ifce.edu.br</a>. <span class="item">(cronograma do campus; itens 5.7.1.6 a 5.7.1.8)</span></p>
+      </div>
+    </li>
+
+    <li class="etapa" id="orientacoes" data-ini="2026-12-04" data-fim="2026-12-04">
+      <p class="data"><b>4/12</b><span>sexta-feira</span></p>
+      <div class="corpo">
+        <h3>Orientações da chamada dos classificáveis<span class="estado"></span></h3>
+        <span class="quem">Classificáveis</span>
+        <p><span class="se">Só se restarem vagas.</span> No portal do IFCE e no Instagram do campus. <span class="item">(cronograma do campus; item 13)</span></p>
+      </div>
+    </li>
+
+    <li class="etapa" id="resultado-recurso" data-ini="2026-12-07" data-fim="2026-12-07">
+      <p class="data"><b>7/12</b><span>segunda-feira</span></p>
+      <div class="corpo">
+        <h3>Resultado dos recursos<span class="estado"></span></h3>
+        <span class="quem">Quem entrou com recurso</span>
+        <p>No portal do IFCE e no Instagram do campus. <span class="item">(cronograma do campus)</span></p>
+      </div>
+    </li>
+
+    <li class="etapa" id="classificaveis" data-ini="2026-12-08" data-fim="2026-12-10">
+      <p class="data"><b>a partir de 8/12</b><span>terça-feira</span></p>
+      <div class="corpo">
+        <h3>Chamada e pré-matrícula dos classificáveis<span class="estado"></span></h3>
+        <span class="quem">Classificáveis</span>
+        <p><span class="se">Só se restarem vagas</span>, conforme as orientações de 4/12. A chamada segue a ordem de classificação em cada modalidade de vaga, e as vagas são preenchidas no próprio dia: comparecer não garante vaga. Mesmo assim, compareça, ainda que haja menos vagas do que pessoas chamadas. Leve todos os <a href="../documentos/">documentos</a> da sua vaga. A ficha de pré-matrícula só é preenchida depois de ocupar a vaga, no próprio dia. <span class="item">(cronograma do campus; item 13.1.1)</span></p>
+      </div>
+    </li>
+
+    <li class="etapa" id="divulgacao-publica" data-ini="2026-12-09" data-fim="2026-12-09">
+      <p class="data"><b>9/12</b><span>quarta-feira</span></p>
+      <div class="corpo">
+        <h3>Divulgação da chamada pública<span class="estado"></span></h3>
+        <p><span class="se">Só se restarem vagas.</span> No portal do IFCE e no Instagram do campus, com as regras da chamada. <span class="item">(cronograma do campus; item 14.3.1)</span></p>
+      </div>
+    </li>
+
+    <li class="etapa" id="chamada-publica" data-ini="2026-12-11" data-fim="2026-12-11">
+      <p class="data"><b>11/12</b><span>sexta-feira</span><span class="hora">9h30 em ponto</span></p>
+      <div class="corpo">
+        <h3>Chamada pública<span class="estado"></span></h3>
+        <p><span class="se">Só se restarem vagas</span>, conforme a divulgação de 9/12. No campus, às 9h30 em ponto. As vagas são preenchidas no próprio dia: comparecer não garante vaga. Leve todos os <a href="../documentos/">documentos</a> da vaga. A ficha de pré-matrícula só é preenchida depois de ocupar a vaga. <span class="item">(cronograma do campus; item 14.3)</span></p>
+      </div>
+    </li>
+
+    <li class="etapa" id="inicio" data-ini="2027-01-27" data-fim="2027-01-27">
+      <p class="data"><b>27/01/2027</b><span>quarta-feira</span></p>
+      <div class="corpo">
+        <h3>Início das aulas (previsão) e Seminário de Integração<span class="estado"></span></h3>
+        <span class="quem">Pré-matriculados(as)</span>
+        <p>O Seminário de Integração é pela manhã, no auditório. Também é o último dia para entregar na CCA o que ficou para depois: o histórico completo e o certificado de conclusão do ensino fundamental (quem entregou o histórico parcial) e a carteira de identidade (quem usou a certidão de nascimento ou de casamento). <span class="item">(Anexo II; itens 12.4.2, a, II, e 12.4.2.3)</span></p>
+      </div>
+    </li>
+
+    <li class="etapa" id="confirmacao" data-ini="2027-01-27" data-fim="2027-02-02">
+      <p class="data"><b>27/01 a 02/02/2027</b><span>quarta a terça</span></p>
+      <div class="corpo">
+        <h3>Confirmação de matrícula<span class="estado"></span></h3>
+        <span class="quem">Pré-matriculados(as)</span>
+        <p>Assine a lista de confirmação <b>uma única vez</b>, em qualquer um destes dias:</p>
+        <ul class="dias">
+          <li>27/01 <span>auditório, no Seminário (manhã)</span></li>
+          <li>28/01 <span>CCA</span></li>
+          <li>29/01 <span>CCA</span></li>
+          <li>01/02 <span>CCA</span></li>
+          <li>02/02 <span>CCA</span></li>
+        </ul>
+        <p><b>Sem a confirmação até terça-feira, 02/02, a pré-matrícula é cancelada, sem aviso prévio.</b> Não pode vir? O pai, a mãe ou o responsável legal pode assinar a lista por você, levando o documento de identidade com foto dele(a). Outra pessoa precisa de procuração simples: <a href="https://drive.google.com/file/d/1kyhiUnh9H3In3tECDWb2R5ckWz5kEshw/view" target="_blank" rel="noopener">modelo de procuração para a confirmação de matrícula</a>. <span class="item">(itens 15.1.2, 15.2 e 15.3)</span></p>
+        <p class="so-tela"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Confirmar+matr%C3%ADcula+IFCE+(27/01+a+02/02)&amp;dates=20270127/20270203&amp;details=27/01+no+Semin%C3%A1rio%3B+depois%2C+na+CCA+(seg.+a+sex.)" target="_blank" rel="noopener">Salvar o prazo na agenda do celular</a></p>
+      </div>
+    </li>
+  </ol>
+
+  <footer>
+    <p>Página de apoio da Coordenadoria de Controle Acadêmico (CCA) do campus. Fontes: Edital nº 25/2026 (itens 5.7, 12 a 15 e Anexos II e III) e cronograma do campus. Vale o edital.</p>
+    <p>Dúvidas: <a href="mailto:ingressos@baturite.ifce.edu.br">ingressos@baturite.ifce.edu.br</a> ou <a href="mailto:cca.baturite@ifce.edu.br">cca.baturite@ifce.edu.br</a>.</p>
+  </footer>
+</main>
+<script>
+  // Marca as etapas pela data de hoje no horário do Ceará: as que já passaram ficam em cinza;
+  // a de hoje e a próxima ganham destaque. Sem script, a página mostra tudo igual.
+  (function () {
+    var hoje;
+    try { hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Fortaleza' }).format(new Date()); }
+    catch (e) { var d = new Date(); hoje = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    var etapas = document.querySelectorAll('li.etapa');
+    var seguinte = null, agora = [];
+    for (var i = 0; i < etapas.length; i++) {
+      var li = etapas[i], ini = li.getAttribute('data-ini'), fim = li.getAttribute('data-fim'), est = li.querySelector('.estado');
+      if (fim < hoje) { li.classList.add('passou'); est.textContent = 'já passou'; }
+      else if (ini <= hoje) { li.classList.add('agora'); est.textContent = ini === fim ? 'hoje' : 'em andamento'; agora.push(li); }
+      else if (!seguinte) { seguinte = li; li.classList.add('seguinte'); est.textContent = 'próxima etapa'; }
+    }
+    var alvos = agora.length ? agora : (seguinte ? [seguinte] : []), aviso = document.getElementById('proxima');
+    if (alvos.length) {
+      aviso.textContent = agora.length ? 'Agora: ' : 'Próxima etapa: ';
+      for (var j = 0; j < alvos.length; j++) {
+        if (j) aviso.appendChild(document.createTextNode(j === alvos.length - 1 ? ' e ' : ', '));
+        var a = document.createElement('a');
+        a.href = '#' + alvos[j].id;
+        a.textContent = alvos[j].querySelector('.data b').textContent + ' · ' + alvos[j].querySelector('h3').firstChild.textContent;
+        aviso.appendChild(a);
+      }
+      aviso.hidden = false;
+    }
+    if (document.querySelector('li.etapa.passou')) document.getElementById('legenda').hidden = false;
+  })();
+</script>
+</body>
+</html>
