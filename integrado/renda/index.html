@@ -70,7 +70,12 @@
   .meses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .meses label { font-weight: 500; font-size: 14px; color: var(--suave); }
   .meses input { width: 100%; margin-top: 2px; }
-  .tirar { margin-top: 6px; padding: 0; background: none; border: 0; color: #8a1c12; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+  .meses[hidden] { display: none; }
+  .calc label.sem { display: flex; gap: 8px; align-items: flex-start; margin: 2px 0 0; font-weight: 600; cursor: pointer; }
+  .calc label.sem input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; padding: 0; accent-color: var(--verde); }
+  .dica { margin: 0 0 6px 28px; font-size: 13.5px; color: var(--suave); }
+  fieldset.pessoa.semrenda { background: #f6f7f4; }
+  .confirma { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
   .resultado { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: #f0f2ee; }
   .resultado p { margin: 0 0 6px; }
   .resultado p:last-child { margin-bottom: 0; }
@@ -208,10 +213,9 @@
     <div class="calc">
       <p class="nota">Os valores ficam só neste aparelho: nada é enviado nem guardado. A calculadora só faz a conta; quem confere a renda é a CCA, com os documentos.</p>
       <p><label for="pessoas">Quantas pessoas moram na casa, contando você?</label><input class="n" id="pessoas" type="number" min="1" max="30" step="1" inputmode="numeric"></p>
-      <p style="margin-top: 10px">Agora, a renda bruta de <b>cada pessoa que tem renda</b>, mês a mês. Deixe de fora o que não entra (Bolsa Família etc.).</p>
+      <p id="instrucao" style="margin-top: 10px" hidden>Para cada pessoa, a renda bruta de cada um dos três últimos meses, sem o que não entra (Bolsa Família etc.). Se a pessoa não tem renda, marque a opção.</p>
       <div id="rendas"></div>
-      <button type="button" class="botao claro" id="mais" style="margin-top: 10px">+ Outra pessoa com renda</button>
-      <div class="resultado" id="resultado" aria-live="polite"><p>Preencha o número de pessoas e a renda para ver o resultado.</p></div>
+      <div class="resultado" id="resultado" aria-live="polite"><p>Preencha o número de pessoas para começar.</p></div>
     </div>
   </section>
 
@@ -254,7 +258,7 @@
     <li>contrato de aluguel ou arrendamento registrado em cartório, com os comprovantes dos três últimos meses.</li>
   </ul></div></details>
 
-  <h3>Sem nenhum comprovante (SDC)</h3>
+  <h3 id="sem-comprovante">Sem nenhum comprovante (SDC)</h3>
   <p>Leve a <b>declaração de renda</b> do Anexo V: Modelo I, se você tem 18 anos ou mais (página 3); Modelo II, assinada pelo responsável legal, se você tem menos de 18 anos (página 4). Quem comprova a renda só com a declaração pode passar por entrevista ou visita domiciliar. <span class="item">(Anexo V, item 7; item 12.4.3.1)</span></p>
 
   <div class="alerta" role="note"><p>Informação falsa, mesmo descoberta depois da matrícula, cancela a matrícula, e declaração falsa é crime (art. 299 do Código Penal). <span class="item" style="color: inherit">(Portaria 18/2012, art. 9º; item 12.5)</span></p></div>
@@ -315,64 +319,99 @@
       var r = Math.floor(c / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
       return '<span style="white-space: nowrap">' + (neg ? '-' : '') + 'R$ ' + r + ',' + ('0' + (c % 100)).slice(-2) + '</span>';
     }
-    function renumerar() {
-      var fs = rendas.querySelectorAll('fieldset');
-      for (var i = 0; i < fs.length; i++) {
-        fs[i].querySelector('legend').textContent = 'Pessoa ' + (i + 1);
-        fs[i].querySelector('.tirar').hidden = fs.length === 1;
-      }
-    }
-    function novaPessoa() {
+    var MAX = 20, blocos = [], confirmado = false;
+    function nome(i) { return i === 0 ? 'Você' : 'Pessoa ' + (i + 1); }
+    function novoBloco(i) {
       var f = document.createElement('fieldset');
       f.className = 'pessoa';
-      f.innerHTML = '<legend></legend><div class="meses">' +
-        ['1º mês', '2º mês', '3º mês'].map(function (m) {
+      f.innerHTML = '<legend></legend>' +
+        '<label class="sem"><input type="checkbox">' + (i === 0 ? 'Não tenho renda' : 'Esta pessoa não tem renda') + '</label>' +
+        '<p class="dica">' + (i === 0 ? 'Não trabalho e não recebo' : 'Não trabalha e não recebe') + ' aposentadoria, pensão, BPC, aluguel nem outra renda. O Bolsa Família não conta.</p>' +
+        '<div class="meses">' + ['1º mês', '2º mês', '3º mês'].map(function (m) {
           return '<label>' + m + '<input type="text" inputmode="decimal" autocomplete="off" placeholder="R$ 0,00"></label>';
-        }).join('') + '</div><button type="button" class="tirar">Tirar esta pessoa</button>';
-      f.querySelector('.tirar').addEventListener('click', function () { f.remove(); renumerar(); calcular(); });
+        }).join('') + '</div>';
+      f.querySelector('legend').textContent = nome(i);
       rendas.appendChild(f);
-      renumerar();
+      return f;
     }
-    function calcular() {
-      var n = parseInt(pessoas.value, 10), total = 0, erro = false;
-      var campos = rendas.querySelectorAll('input');
-      for (var i = 0; i < campos.length; i++) {
-        var c = centavos(campos[i].value);
-        campos[i].setAttribute('aria-invalid', isNaN(c) ? 'true' : 'false');
+    function ajustarBlocos() {
+      var n = parseInt(pessoas.value, 10);
+      if (!(n >= 1)) n = 0;
+      if (n > MAX) n = MAX;
+      while (blocos.length < n) blocos.push(novoBloco(blocos.length));
+      // os blocos de sobra só se escondem: se o número voltar a subir, os valores continuam lá
+      for (var i = 0; i < blocos.length; i++) blocos[i].hidden = i >= n;
+      document.getElementById('instrucao').hidden = n === 0;
+      return n;
+    }
+    function lerBloco(f) {
+      if (f.querySelector('.sem input').checked) return { sem: true, total: 0 };
+      var ins = f.querySelectorAll('.meses input'), total = 0, cheios = 0, erro = false;
+      for (var k = 0; k < ins.length; k++) {
+        var bruto = ins[k].value.trim(), c = centavos(bruto);
+        ins[k].setAttribute('aria-invalid', isNaN(c) ? 'true' : 'false');
+        if (bruto) cheios++;
         if (isNaN(c)) erro = true; else total += c;
       }
+      return { sem: false, vazio: cheios === 0, parcial: cheios > 0 && cheios < ins.length, erro: erro, total: total };
+    }
+    function faixaDa(media) {
+      if (media < SM) return 'Menos de 1 Salário Mínimo (até R$ 1.621,00)';
+      if (media === SM) return '1 Salário Mínimo (R$ 1.621,00)';
+      for (var f = 0; f < FAIXAS.length; f++) if (media <= FAIXAS[f][0]) return FAIXAS[f][1];
+      return 'Acima de 6 salários mínimos';
+    }
+    function calcular() {
+      var nDigitado = parseInt(pessoas.value, 10), n = ajustarBlocos();
       res.className = 'resultado';
-      if (erro) { res.innerHTML = '<p>Algum valor não foi entendido. Escreva só números, como 1621 ou 1.621,00.</p>'; return; }
-      if (!n || n < 1) { res.innerHTML = '<p>Preencha o número de pessoas e a renda para ver o resultado.</p>'; return; }
-      var comRenda = 0, fs = rendas.querySelectorAll('fieldset');
-      for (var j = 0; j < fs.length; j++) {
-        var ins = fs[j].querySelectorAll('input'), algum = false;
-        for (var k = 0; k < ins.length; k++) if (centavos(ins[k].value) > 0) algum = true;
-        if (algum) comRenda++;
+      if (!n) { res.innerHTML = '<p>Preencha o número de pessoas para começar.</p>'; return; }
+      var total = 0, erro = false, faltam = [], parciais = [], semRenda = 0;
+      for (var i = 0; i < n; i++) {
+        var b = lerBloco(blocos[i]);
+        blocos[i].classList.toggle('semrenda', b.sem);
+        blocos[i].querySelector('.meses').hidden = b.sem;
+        if (b.sem) { semRenda++; continue; }
+        if (b.erro) erro = true;
+        else if (b.vazio) faltam.push(nome(i));
+        else if (b.parcial) parciais.push(nome(i));
+        else total += b.total;
+      }
+      var aviso = nDigitado > MAX ? '<p>A calculadora vai até ' + MAX + ' pessoas. Para mais, faça a conta pelos quatro passos acima.</p>' : '';
+      if (erro) { res.innerHTML = aviso + '<p>Algum valor não foi entendido. Escreva só números, como 1621 ou 1.621,00.</p>'; return; }
+      if (faltam.length || parciais.length) {
+        res.innerHTML = aviso +
+          (faltam.length ? '<p>Falta preencher: <b>' + faltam.join(', ') + '</b>. Para cada pessoa, escreva a renda dos três meses ou marque que ela não tem renda.</p>' : '') +
+          (parciais.length ? '<p>Faltam meses de: <b>' + parciais.join(', ') + '</b>. Preencha os três meses; se não houve renda em algum deles, escreva 0.</p>' : '');
+        return;
+      }
+      if (semRenda === n && !confirmado) {
+        res.innerHTML = aviso + '<p><b>Você marcou que ninguém da casa tem renda. Está certo?</b></p>' +
+          '<div class="confirma"><button type="button" class="botao" data-acao="sim">Sim, ninguém tem renda</button>' +
+          '<button type="button" class="botao claro" data-acao="corrigir">Corrigir</button></div>';
+        return;
       }
       // média do mês e renda por pessoa arredondadas ao centavo, como numa conta feita à mão
-      var media = Math.round(total / 3), porPessoa = Math.round(total / (3 * n)), faixa;
-      if (media < SM) faixa = 'Menos de 1 Salário Mínimo (até R$ 1.621,00)';
-      else if (media === SM) faixa = '1 Salário Mínimo (R$ 1.621,00)';
-      else {
-        faixa = 'Acima de 6 salários mínimos';
-        for (var f = 0; f < FAIXAS.length; f++) if (media <= FAIXAS[f][0]) { faixa = FAIXAS[f][1]; break; }
-      }
-      var dentro = porPessoa <= SM;
-      var h = '<p>Total dos três meses: ' + reais(total) + '</p>' +
-        '<p>Renda da casa (média do mês): <b>' + reais(media) + '</b><br>Na pergunta 80 da ficha, marque: <b>' + faixa + '</b></p>' +
+      var media = Math.round(total / 3), porPessoa = Math.round(total / (3 * n)), dentro = porPessoa <= SM;
+      var h = aviso + '<p>Total dos três meses: ' + reais(total) + '</p>' +
+        '<p>Renda da casa (média do mês): <b>' + reais(media) + '</b><br>Na pergunta 80 da ficha, marque: <b>' + faixaDa(media) + '</b></p>' +
         '<p class="grande">Renda por pessoa: ' + reais(porPessoa) + '</p>';
       if (dentro) h += '<p>Até R$ 1.621,00: <b>dentro do limite</b> das vagas LB_ (LB_PPI, LB_Q, LB_PCD e LB_EP).</p>';
       else h += '<p>Acima de R$ 1.621,00: pela conta, <b>passa do limite</b> das vagas LB_. Na ampla concorrência e nas vagas LI_, a renda não é comprovada. Em caso de dúvida, fale com a CCA (contatos no fim da página).</p>';
-      if (comRenda > n) h += '<p><b>Atenção:</b> há mais pessoas com renda (' + comRenda + ') do que pessoas na casa (' + n + '). Confira os números.</p>';
+      if (semRenda === n) h += '<p>Vaga LB_ sem renda na casa: leve a <a href="#sem-comprovante">declaração de renda</a> do Anexo V (Modelo I, se você tem 18 anos ou mais; Modelo II, assinada pelo responsável legal, se tem menos de 18) e, se a família está no CadÚnico, o comprovante de inscrição.</p>';
       h += '<p class="nota">Conta de apoio. Quem confere a renda é a CCA, com os documentos.</p>';
       res.className = 'resultado ' + (dentro ? 'dentro' : 'acima');
       res.innerHTML = h;
     }
-    document.getElementById('mais').addEventListener('click', function () { novaPessoa(); rendas.lastChild.querySelector('input').focus(); });
-    rendas.addEventListener('input', calcular);
-    pessoas.addEventListener('input', calcular);
-    novaPessoa();
+    function mudou() { confirmado = false; calcular(); }
+    res.addEventListener('click', function (e) {
+      var acao = e.target.getAttribute && e.target.getAttribute('data-acao');
+      if (acao === 'sim') { confirmado = true; calcular(); }
+      if (acao === 'corrigir') { var cx = blocos[0] && blocos[0].querySelector('.sem input'); if (cx) { cx.focus(); cx.scrollIntoView({ block: 'center' }); } }
+    });
+    rendas.addEventListener('input', mudou);
+    rendas.addEventListener('change', mudou);
+    pessoas.addEventListener('input', mudou);
+    calcular();
   })();
 </script>
 </body>
