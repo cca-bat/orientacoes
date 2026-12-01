@@ -138,6 +138,7 @@
     main:has(article.vaga:target) .filtro { display: block; margin: 4px 0 0; font-size: 8.5pt; color: var(--suave); }
     main:has(#LB_Q:target, #LB_PCD:target, #LB_EP:target, #LI_PCD:target, #LI_EP:target) #banca { display: none; }
     article.vaga:target .sua { display: none; }
+    main:has(article.vaga:target) .banca .classif { display: none; }   /* impressão pela consulta: só aprovados(as) */
     .banca { padding: 5px 9px; border-radius: 0; break-inside: avoid; }
     ul.modelos li { margin: 0 0 2px; }
     a { color: inherit; text-decoration: none; }
@@ -160,12 +161,12 @@
     <p class="nota">No IFCE campus Baturité (Av. Ouvidor Vitoriano Soares Barbosa, 160, Sanharão, Baturité-CE).</p>
     <ul class="datas">
       <li><b>Aprovados(as):</b> pré-matrícula em 1º, 2 ou 3 de dezembro de 2026 (terça a quinta-feira), das 9h às 12h e das 13h às 16h.</li>
-      <li><b>Pretos e pardos das listas LB_PPI e LI_PPI, aprovados(as) e classificáveis:</b> confirmação da autodeclaração em 2 de dezembro (quarta-feira), às 9h, com chegada até as 11h30.<span class="so-tela"> <a href="#banca">Saiba mais</a>.</span></li>
+      <li><b>Pretos e pardos aprovados(as) nas listas LB_PPI e LI_PPI:</b> confirmação da autodeclaração em 2 ou 3 de dezembro (quarta ou quinta-feira), às 9h, com chegada até as 11h30.<span class="so-tela"> <a href="#banca">Saiba mais</a>.</span></li>
       <li><b>Classificáveis:</b> a partir de 8 de dezembro, se restarem vagas, conforme as orientações divulgadas em 4 de dezembro.</li>
       <li><b>Chamada pública:</b> 11 de dezembro (sexta-feira), às 9h30 em ponto, se restarem vagas, conforme a divulgação de 9 de dezembro.</li>
     </ul>
     <p class="confira">Antes de ir, confira o <a href="../cronograma/">cronograma</a>: é lá que saem as mudanças de data e as orientações de cada chamada.</p>
-    <p class="atualizado">Atualizado em 30 de novembro de 2026.</p>
+    <p class="atualizado">Atualizado em 1º de dezembro de 2026.</p>
   </section>
 
   <h2>Antes de ir</h2>
@@ -239,7 +240,7 @@
     <ul class="check">
       <li><label><input type="checkbox"><span><b>Formulário de informação de renda</b> (<a href="anexo-v-renda.pdf">Anexo V</a>), preenchido e assinado. <span class="item">(12.4.3, b)</span></span></label></li>
       <li><label><input type="checkbox"><span><b>Comprovantes de renda</b><span class="oc">ORIGINAL E CÓPIA</span> de quem mora na casa (opções no Anexo V; o comprovante do CadÚnico é uma delas). Sem comprovante, a <b>declaração de renda</b> do Anexo V substitui.<span class="so-tela"> <a href="../renda/">Como calcular a renda</a></span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="quem">Pretos e pardos</span><b>Confirmação da autodeclaração</b> pela comissão, em 2/12, às 9h. Não precisa levar formulário.<span class="so-tela"> <a href="#banca">Saiba mais</a></span> <span class="item">(5.7.1 e 12.4.5)</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="quem">Pretos e pardos</span><b>Confirmação da autodeclaração</b> pela comissão, em 2 ou 3/12, às 9h. Não precisa levar formulário.<span class="so-tela"> <a href="#banca">Saiba mais</a></span> <span class="item">(5.7.1 e 12.4.5)</span></span></label></li>
       <li><label><input type="checkbox"><span><span class="quem">Indígenas</span><b>Declaração de cor/raça ou etnia</b> (<a href="anexo-vi-cor-raca-etnia.pdf">Anexo VI</a>). <span class="item">(12.4.6, b)</span></span></label></li>
       <li class="grupo"><p>Indígenas, basta um dos dois <span class="item">(12.4.6, c e d)</span>:</p>
         <ul class="check">
@@ -293,7 +294,7 @@
     <p class="soma">Leve os <a href="#todos">documentos de todos</a> (e os de <a href="#seu-caso">Se for o seu caso</a>) <b>e mais estes</b>:</p>
     <ul class="check">
       <li class="texto">Não precisa comprovar renda.</li>
-      <li><label><input type="checkbox"><span><span class="quem">Pretos e pardos</span><b>Confirmação da autodeclaração</b> pela comissão, em 2/12, às 9h. Não precisa levar formulário.<span class="so-tela"> <a href="#banca">Saiba mais</a></span> <span class="item">(5.7.1 e 12.4.5)</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="quem">Pretos e pardos</span><b>Confirmação da autodeclaração</b> pela comissão, em 2 ou 3/12, às 9h. Não precisa levar formulário.<span class="so-tela"> <a href="#banca">Saiba mais</a></span> <span class="item">(5.7.1 e 12.4.5)</span></span></label></li>
       <li><label><input type="checkbox"><span><span class="quem">Indígenas</span><b>Declaração de cor/raça ou etnia</b> (<a href="anexo-vi-cor-raca-etnia.pdf">Anexo VI</a>). <span class="item">(12.4.6, b)</span></span></label></li>
       <li class="grupo"><p>Indígenas, basta um dos dois <span class="item">(12.4.6, c e d)</span>:</p>
         <ul class="check">
@@ -330,7 +331,8 @@
   <section id="banca" aria-labelledby="t-banca">
   <h2 id="t-banca">Confirmação da autodeclaração (pretos e pardos)</h2>
   <div class="banca">
-    <p>Quem se autodeclarou preto(a) ou pardo(a) e está nas listas LB_PPI ou LI_PPI, aprovado(a) ou classificável, passa pela comissão de heteroidentificação <b>em 2 de dezembro de 2026 (quarta-feira), às 9h, com chegada até as 11h30</b>, no campus. Classificáveis vão mesmo ainda sem vaga. <span class="item">(5.7.1)</span></p>
+    <p>Quem se autodeclarou preto(a) ou pardo(a) e foi aprovado(a) nas listas LB_PPI ou LI_PPI passa pela comissão de heteroidentificação <b>em 2 ou 3 de dezembro de 2026 (quarta ou quinta-feira), às 9h, com chegada até as 11h30</b>, no campus. <span class="item">(5.7.1; campus, atualização de 1º/12)</span></p>
+    <p class="classif">Classificáveis pretos e pardos chamados(as) depois para uma vaga LB_PPI ou LI_PPI: a confirmação da autodeclaração será informada nas orientações da chamada, em 4 de dezembro.</p>
     <p>A presença é pessoal: essa etapa não pode ser feita por outra pessoa. Menores de 18 anos vão com o responsável legal, que leva documento oficial em que constem RG e CPF. <span class="item">(5.7.1.3 e 16.8)</span></p>
     <p>Não é preciso levar formulário: a declaração de cor/raça é preenchida na própria banca, e a comissão dá o parecer. <span class="item">(12.4.5, b)</span></p>
     <p>A pré-matrícula na vaga reservada só é aceita com a autodeclaração confirmada. Quem não comparecer, ou não tiver a autodeclaração confirmada depois do recurso, perde a vaga reservada. <span class="item">(5.7.1.5 a 5.7.1.9)</span></p>
@@ -349,7 +351,7 @@
   <footer>
     <p>Página de apoio da Coordenadoria de Controle Acadêmico (CCA) do campus. Vale o edital: Edital nº 25/2026, itens 5 e 12, e seus anexos.</p>
     <p>Dúvidas: <a href="mailto:ingressos@baturite.ifce.edu.br">ingressos@baturite.ifce.edu.br</a> ou <a href="mailto:cca.baturite@ifce.edu.br">cca.baturite@ifce.edu.br</a>.</p>
-    <p>Atualizado em 30 de novembro de 2026.</p>
+    <p>Atualizado em 1º de dezembro de 2026.</p>
   </footer>
 </main>
 </body>
